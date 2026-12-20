@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Code2, Disc3, Layers } from 'lucide-react';
+import { ArrowRight, Disc3, Layers } from 'lucide-react';
 import { getFeaturedProjects, getMediaEntries } from '@/lib/data';
 import { siteConfig } from '@/data/site';
 import { ProjectCard } from '@/components/project-card';
@@ -22,7 +22,6 @@ export default function HomePage() {
   const heroStats = [
     { icon: Layers, value: `${projects.length} Featured`, label: 'Productions' },
     { icon: Disc3, value: `${allMedia.length} Logged`, label: 'Consumptions' },
-    { icon: Code2, value: 'T-SQL · TS', label: 'Melbourne, AU' },
   ];
 
   return (
@@ -57,7 +56,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="grid divide-y divide-prism-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <div className="grid divide-y divide-prism-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
             {heroStats.map((stat) => {
               const Icon = stat.icon;
               return (
