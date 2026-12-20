@@ -7,18 +7,20 @@ export function ProjectCard({ project }: { project: Project }) {
     <li className="group flex flex-col bg-negative transition-colors hover:bg-negative-subtle/50">
       <div>
         {project.previewImage && (
-          <div className="relative aspect-[5/2] w-full overflow-hidden border-b border-prism-border bg-positive">
-            <Image
-              src={project.previewImage}
-              alt={`${project.title} interface preview`}
-              width={800}
-              height={320}
-              className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-            />
+          <div className="p-6 pb-0 sm:p-8 sm:pb-0">
+            <div className="relative aspect-[5/2] w-full overflow-hidden border border-prism-border bg-positive">
+              <Image
+                src={project.previewImage}
+                alt={`${project.title} interface preview`}
+                width={800}
+                height={320}
+                className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              />
+            </div>
           </div>
         )}
 
-        <div className="p-6 sm:p-8">
+        <div className="p-6 pt-5 sm:p-8 sm:pt-6">
           <div className="flex items-center gap-2">
             <span className="prism-bevel-sm inline-flex h-6 w-6 items-center justify-center bg-negative-muted text-prism-rose-ink">
               <FolderGit2 className="h-3.5 w-3.5" aria-hidden="true" />
