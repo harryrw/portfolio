@@ -98,28 +98,26 @@ export function SolarDistance({
 
   return (
     <>
-      {/* Light Mode: Live Earth-Sun Distance */}
       <div
         aria-label={`Live distance from Earth to the Sun: ${formattedSunKm} km (${currentAU} AU)`}
         title={`Live Earth-Sun Distance: ${formattedSunKm} km (${currentAU} AU)`}
-        className={`items-center gap-1.5 rounded-lg border border-zinc-200/90 bg-zinc-50/90 px-2.5 py-1 font-mono text-xs shadow-2xs transition-colors ${sunDisplayClass}`}
+        className={`prism-bevel-sm items-center gap-1.5 border border-prism-border bg-negative-subtle/60 px-2.5 py-1.5 font-mono text-xs transition-colors ${sunDisplayClass}`}
       >
-        <Sun className="h-3.5 w-3.5 shrink-0 text-amber-500 fill-amber-500/20" aria-hidden="true" />
-        <span className="font-semibold text-zinc-800">{formattedSunKm} km</span>
-        <span className="text-[10px] uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
+        <Sun className="h-3.5 w-3.5 shrink-0 text-positive" aria-hidden="true" />
+        <span className="font-medium text-positive-bold">{formattedSunKm} km</span>
+        <span className="text-[10px] uppercase tracking-wider text-positive-muted">
           from Sun
         </span>
       </div>
 
-      {/* Dark Mode: Live Earth-Moon Distance */}
       <div
         aria-label={`Live distance from Earth to the Moon: ${formattedMoonKm} km`}
         title={`Live Earth-Moon Distance: ${formattedMoonKm} km`}
-        className={`items-center gap-1.5 rounded-lg border border-zinc-800/90 bg-zinc-900/90 px-2.5 py-1 font-mono text-xs shadow-2xs transition-colors ${moonDisplayClass}`}
+        className={`prism-bevel-sm items-center gap-1.5 border border-prism-border bg-negative-subtle/80 px-2.5 py-1.5 font-mono text-xs transition-colors ${moonDisplayClass}`}
       >
-        <Moon className="h-3.5 w-3.5 shrink-0 text-indigo-400 fill-indigo-400/20" aria-hidden="true" />
-        <span className="font-semibold text-zinc-200">{formattedMoonKm} km</span>
-        <span className="text-[10px] uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
+        <Moon className="h-3.5 w-3.5 shrink-0 text-positive" aria-hidden="true" />
+        <span className="font-medium text-positive-bold">{formattedMoonKm} km</span>
+        <span className="text-[10px] uppercase tracking-wider text-positive-muted">
           from Moon
         </span>
       </div>

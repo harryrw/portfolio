@@ -18,124 +18,132 @@ export default async function Image() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#090d16',
-          backgroundImage:
-            'radial-gradient(circle at 85% 15%, rgba(5, 150, 105, 0.25) 0%, transparent 50%), radial-gradient(circle at 15% 85%, rgba(16, 185, 129, 0.15) 0%, transparent 45%)',
-          padding: '64px 72px',
+          backgroundColor: '#e8e4df',
+          padding: '48px 56px',
           fontFamily: 'system-ui, -apple-system, sans-serif',
-          color: '#ffffff',
-          position: 'relative',
+          color: '#262c35',
         }}
       >
-        {/* Top Header Badge */}
         <div
           style={{
             display: 'flex',
-            alignItems: 'center',
+            flexDirection: 'column',
             justifyContent: 'space-between',
+            height: '100%',
             width: '100%',
+            border: '2px solid #262c35',
           }}
         >
           <div
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: '12px',
-              backgroundColor: 'rgba(255, 255, 255, 0.06)',
-              border: '1px solid rgba(16, 185, 129, 0.4)',
-              borderRadius: '9999px',
-              padding: '8px 20px',
+              justifyContent: 'space-between',
+              borderBottom: '2px solid #262c35',
+              backgroundColor: '#cebebe',
+              padding: '18px 36px',
             }}
           >
             <div
               style={{
-                width: '10px',
-                height: '10px',
-                borderRadius: '9999px',
-                backgroundColor: '#10b981',
-              }}
-            />
-            <span
-              style={{
-                fontSize: 18,
-                fontWeight: 600,
-                color: '#34d399',
-                letterSpacing: '0.5px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '14px',
               }}
             >
-              {siteConfig.name} · {siteConfig.role}
+              <span
+                style={{
+                  backgroundColor: '#262c35',
+                  color: '#e8e4df',
+                  borderRadius: '999px',
+                  padding: '4px 14px',
+                  fontSize: 14,
+                  fontFamily: 'monospace',
+                  letterSpacing: '0.1em',
+                }}
+              >
+                INDEX
+              </span>
+              <span
+                style={{
+                  fontSize: 20,
+                  fontWeight: 600,
+                  color: '#262c35',
+                  fontFamily: 'monospace',
+                }}
+              >
+                {siteConfig.name} · {siteConfig.role}
+              </span>
+            </div>
+            <span
+              style={{
+                fontSize: 16,
+                color: '#262c35',
+                fontFamily: 'monospace',
+              }}
+            >
+              portfoliohrw-xi.vercel.app
             </span>
           </div>
 
-          <span
-            style={{
-              fontSize: 16,
-              color: '#94a3b8',
-              fontFamily: 'monospace',
-            }}
-          >
-            portfoliohrw-xi.vercel.app
-          </span>
-        </div>
-
-        {/* Center Headline */}
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '16px',
-            maxWidth: '1000px',
-          }}
-        >
           <div
             style={{
-              fontSize: 50,
-              fontWeight: 800,
-              lineHeight: 1.15,
-              color: '#f8fafc',
-              letterSpacing: '-1px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '20px',
+              padding: '40px 36px',
             }}
           >
-            {siteConfig.hero.heading}
+            <div
+              style={{
+                fontSize: 52,
+                fontWeight: 700,
+                lineHeight: 1.05,
+                color: '#12151a',
+                letterSpacing: '-2px',
+              }}
+            >
+              {siteConfig.hero.heading}
+            </div>
+            <div
+              style={{
+                fontSize: 22,
+                color: '#4c5159',
+                lineHeight: 1.45,
+              }}
+            >
+              Systems developer specializing in high-reliability financial web reporting,
+              database architecture, and automation pipelines.
+            </div>
           </div>
+
           <div
             style={{
-              fontSize: 22,
-              color: '#cbd5e1',
-              lineHeight: 1.4,
+              display: 'flex',
+              alignItems: 'center',
+              gap: '12px',
+              borderTop: '2px solid #262c35',
+              padding: '20px 36px',
             }}
           >
-            Systems developer specializing in high-reliability financial web reporting,
-            database architecture, and automation pipelines.
+            {['T-SQL', 'VB.NET', 'TypeScript', 'Next.js', 'React', 'Cypress'].map(
+              (tag) => (
+                <div
+                  key={tag}
+                  style={{
+                    border: '1px solid #262c35',
+                    backgroundColor: '#dfd9d2',
+                    padding: '6px 16px',
+                    fontSize: 15,
+                    fontFamily: 'monospace',
+                    color: '#262c35',
+                  }}
+                >
+                  {tag}
+                </div>
+              )
+            )}
           </div>
-        </div>
-
-        {/* Bottom Tags */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '12px',
-          }}
-        >
-          {['T-SQL', 'VB.NET', 'TypeScript', 'Next.js', 'React', 'Cypress'].map(
-            (tag) => (
-              <div
-                key={tag}
-                style={{
-                  backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
-                  borderRadius: '8px',
-                  padding: '6px 16px',
-                  fontSize: 16,
-                  fontWeight: 600,
-                  color: '#e2e8f0',
-                }}
-              >
-                {tag}
-              </div>
-            )
-          )}
         </div>
       </div>
     ),

@@ -12,23 +12,32 @@ export default function ProjectsPage() {
   const projects = getProjects();
 
   return (
-    <div className="space-y-8">
-      {/* Page Header */}
-      <header className="space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-          {siteConfig.pages.projects.eyebrow}
-        </p>
-        <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-3xl">
-          {siteConfig.pages.projects.heading}
-        </h1>
-        <p className="max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-          {siteConfig.pages.projects.description}
-        </p>
+    <div>
+      <header className="border-b border-prism-border">
+        <div className="border-b border-prism-border">
+          <div className="prism-rose-slanted inline-flex items-center gap-3 px-4 py-3 pr-12 sm:px-8 sm:pr-16 lg:px-12">
+            <span className="font-mono text-xs uppercase tracking-[0.1em]">
+              {siteConfig.pages.projects.eyebrow}
+            </span>
+          </div>
+        </div>
+        <div className="space-y-3 p-6 sm:px-10 sm:py-10 lg:px-12">
+          <h1 className="text-3xl font-semibold tracking-[-0.035em] text-positive-bold sm:text-5xl">
+            {siteConfig.pages.projects.heading}
+          </h1>
+          <p className="max-w-2xl text-base leading-relaxed text-positive-muted">
+            {siteConfig.pages.projects.description}
+          </p>
+        </div>
       </header>
 
-      {/* Productions Grid */}
+      <div className="prism-striped-spacer border-b border-prism-border" aria-hidden="true" />
+
       <section aria-label="Productions catalog">
-        <ul role="list" className="grid gap-6 md:grid-cols-2">
+        <ul
+          role="list"
+          className="grid md:grid-cols-2 [&>li]:border-b [&>li]:border-prism-border md:[&>li:nth-child(odd)]:border-r md:[&>li:nth-last-child(-n+2)]:border-b-0 [&>li:last-child]:border-b-0"
+        >
           {projects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}

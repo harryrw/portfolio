@@ -14,14 +14,12 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-zinc-200/80 bg-white/90 backdrop-blur-md transition-colors dark:border-zinc-800/80 dark:bg-zinc-950/90">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Left: Theme-Aware Toucan Home Button */}
+    <header className="sticky top-0 z-40 border-b border-prism-border bg-negative/95 backdrop-blur-xs transition-colors">
+      <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between border-x border-prism-border px-4 sm:px-8 lg:px-12">
         <NavToucan />
 
-        {/* Center: Desktop Navigation */}
         <nav aria-label={siteConfig.navAriaLabel} className="hidden md:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-6">
             {siteConfig.navItems.map((item) => {
               const isActive =
                 item.href === '/'
@@ -29,26 +27,31 @@ export function Header() {
                   : pathname.startsWith(item.href);
 
               return (
-                <li key={item.href}>
+                <li key={item.href} className="relative flex flex-col items-center">
                   <Link
                     href={item.href}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`inline-flex min-h-9 items-center rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
+                    className={`inline-flex min-h-9 items-center font-mono text-[13px] tracking-tight transition-colors ${
                       isActive
-                        ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
-                        : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100'
+                        ? 'font-medium text-positive-bold'
+                        : 'text-positive-muted hover:text-positive-bold'
                     }`}
                   >
                     {item.label}
                   </Link>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="prism-nav-triangle absolute -bottom-1.5"
+                    />
+                  )}
                 </li>
               );
             })}
           </ul>
         </nav>
 
-        {/* Right Corner: Live Celestial Distance + Theme Toggle */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <SolarDistance />
           <ThemeToggle />
 
@@ -62,7 +65,7 @@ export function Header() {
                 ? siteConfig.mobileMenuCloseLabel
                 : siteConfig.mobileMenuOpenLabel
             }
-            className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white p-2 text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100 md:hidden"
+            className="prism-bevel-sm inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center border border-prism-border bg-transparent p-2 text-positive hover:bg-negative-muted hover:text-prism-rose-ink md:hidden"
           >
             {mobileMenuOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -73,46 +76,52 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <nav
           id="mobile-primary-nav"
           aria-label={siteConfig.navAriaLabel}
-          className="border-t border-zinc-200 bg-white px-4 py-3 dark:border-zinc-800 dark:bg-zinc-950 sm:px-6 md:hidden"
+          className="border-t border-prism-border bg-negative md:hidden"
         >
-          <ul className="flex flex-col gap-1">
-            {siteConfig.navItems.map((item) => {
-              const isActive =
-                item.href === '/'
-                  ? pathname === '/'
-                  : pathname.startsWith(item.href);
+          <div className="mx-auto max-w-7xl border-x border-prism-border px-4 py-4 sm:px-8">
+            <ul className="divide-y divide-prism-border-soft">
+              {siteConfig.navItems.map((item) => {
+                const isActive =
+                  item.href === '/'
+                    ? pathname === '/'
+                    : pathname.startsWith(item.href);
 
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={isActive ? 'page' : undefined}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`flex min-h-10 items-center rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                      isActive
-                        ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
-                        : 'text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-zinc-100'
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={isActive ? 'page' : undefined}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`flex min-h-11 items-center justify-between py-2 font-mono text-sm transition-colors ${
+                        isActive
+                          ? 'font-medium text-positive-bold'
+                          : 'text-positive-muted hover:text-positive-bold'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="h-2 w-2 bg-positive"
+                        />
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
 
-          {/* Mobile Celestial Live Distance */}
-          <div className="mt-3 flex items-center justify-between border-t border-zinc-100 pt-3 dark:border-zinc-800">
-            <span className="text-xs text-zinc-500 dark:text-zinc-400">
-              <span className="dark:hidden">Distance from Sun</span>
-              <span className="hidden dark:inline">Distance from Moon</span>
-            </span>
-            <SolarDistance isMobile />
+            <div className="mt-4 flex items-center justify-between border-t border-prism-border pt-4">
+              <span className="font-mono text-xs text-positive-muted">
+                <span className="dark:hidden">Distance from Sun</span>
+                <span className="hidden dark:inline">Distance from Moon</span>
+              </span>
+              <SolarDistance isMobile />
+            </div>
           </div>
         </nav>
       )}

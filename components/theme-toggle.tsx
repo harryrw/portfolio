@@ -13,14 +13,12 @@ export function ThemeToggle() {
     const root = document.documentElement;
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
-    // Check localStorage first; if not set, mirror system preference
     const saved = localStorage.getItem('color-scheme');
     const initialDark = saved ? saved === 'dark' : mediaQuery.matches;
     setIsDark(initialDark);
     root.classList.toggle('dark', initialDark);
 
     const handleMediaChange = (e: MediaQueryListEvent) => {
-      // If the user hasn't explicitly set a custom override in this session, follow OS change
       const currentSaved = localStorage.getItem('color-scheme');
       if (!currentSaved) {
         setIsDark(e.matches);
@@ -74,7 +72,7 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={label}
       title={label}
-      className="group relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white p-2 text-zinc-600 transition-colors hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-emerald-600/50 dark:hover:bg-zinc-800 dark:hover:text-emerald-400"
+      className="prism-bevel-sm group relative inline-flex h-9 w-9 cursor-pointer items-center justify-center border border-prism-border bg-transparent p-2 text-positive hover:bg-negative-muted hover:text-prism-rose-ink"
     >
       {mounted ? (
         isDark ? (

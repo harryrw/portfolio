@@ -13,23 +13,33 @@ export default function LogsPage() {
   const entries = getMediaEntries();
 
   return (
-    <div className="space-y-8">
-      {/* Page Header */}
-      <header className="space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-          {siteConfig.pages.logs.eyebrow}
-        </p>
-        <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 sm:text-3xl">
-          {siteConfig.pages.logs.heading}
-        </h1>
-        <p className="max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-          {siteConfig.pages.logs.description}
-        </p>
+    <div>
+      <header className="border-b border-prism-border">
+        <div className="border-b border-prism-border">
+          <div className="prism-rose-slanted inline-flex items-center gap-3 px-4 py-3 pr-12 sm:px-8 sm:pr-16 lg:px-12">
+            <span className="font-mono text-xs uppercase tracking-[0.1em]">
+              {siteConfig.pages.logs.eyebrow}
+            </span>
+          </div>
+        </div>
+        <div className="space-y-3 p-6 sm:px-10 sm:py-10 lg:px-12">
+          <h1 className="text-3xl font-semibold tracking-[-0.035em] text-positive-bold sm:text-5xl">
+            {siteConfig.pages.logs.heading}
+          </h1>
+          <p className="max-w-2xl text-base leading-relaxed text-positive-muted">
+            {siteConfig.pages.logs.description}
+          </p>
+        </div>
       </header>
 
-      {/* Consumptions Interactive Search & Filter View */}
+      <div className="prism-striped-spacer border-b border-prism-border" aria-hidden="true" />
+
       <section aria-label="Consumptions archive">
-        <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-zinc-100 dark:bg-zinc-800" />}>
+        <Suspense
+          fallback={
+            <div className="h-64 animate-pulse bg-negative-subtle/60" />
+          }
+        >
           <LogsClient initialEntries={entries} />
         </Suspense>
       </section>

@@ -91,18 +91,13 @@ export function DynamicAvatar() {
         onClick={cycleTheme}
         aria-label={`Time of day theme: ${current.label}. Click to cycle theme`}
         title={`Theme: ${current.label} (click to cycle)`}
-        className="group relative flex h-48 w-48 sm:h-56 sm:w-56 cursor-pointer items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950"
+        className="group relative flex h-52 w-52 cursor-pointer items-center justify-center rounded-full border border-prism-border bg-negative p-2.5 transition-colors hover:bg-negative-muted/40 sm:h-60 sm:w-60"
       >
-        <div
-          aria-hidden="true"
-          className="absolute -inset-2 rounded-full bg-gradient-to-tr from-emerald-500/25 via-emerald-400/20 to-teal-500/25 blur-md transition duration-500 group-hover:scale-105"
-        />
-
-        <div className="relative h-full w-full overflow-hidden rounded-full border-4 border-white shadow-md transition-transform duration-300 group-hover:scale-[1.02] dark:border-zinc-800">
+        <div className="relative h-full w-full overflow-hidden rounded-full border border-prism-border">
           <div className={`absolute inset-0 bg-gradient-to-b ${current.skyGradient} transition-all duration-700`} />
           <div className={`absolute rounded-full transition-all duration-700 ${current.sunPos} ${current.sunColor}`} />
 
-          <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full pointer-events-none" preserveAspectRatio="none">
+          <svg viewBox="0 0 200 200" className="pointer-events-none absolute inset-0 h-full w-full" preserveAspectRatio="none">
             <g className={`transition-opacity duration-700 ${timeOfDay === 'night' ? 'opacity-100' : 'opacity-0'}`}>
               <circle cx="35" cy="22" r="1.2" fill="#ffffff" opacity="0.85" />
               <circle cx="55" cy="42" r="0.9" fill="#fef08a" opacity="0.9" />
@@ -131,8 +126,8 @@ export function DynamicAvatar() {
           />
         </div>
 
-        <span className="absolute -bottom-2 z-10 inline-flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-white/95 px-2.5 py-0.5 text-[11px] font-medium text-zinc-700 shadow-xs backdrop-blur-xs transition-all duration-200 group-hover:scale-105 group-hover:border-emerald-400 group-hover:text-emerald-700 dark:border-zinc-700/80 dark:bg-zinc-900/95 dark:text-zinc-300 dark:group-hover:border-emerald-500 dark:group-hover:text-emerald-400">
-          <Icon className="h-3 w-3 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+        <span className="prism-bevel-sm absolute -bottom-3 z-10 inline-flex items-center gap-1.5 border border-prism-border bg-negative-muted px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-prism-rose-ink transition-colors group-hover:bg-positive group-hover:text-negative">
+          <Icon className="h-3 w-3" aria-hidden="true" />
           <span>{current.label}</span>
         </span>
       </button>

@@ -2,8 +2,41 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme inline {
+  --font-sans: var(--font-timeless-sans), system-ui, sans-serif;
+  --font-serif: var(--font-timeless-serif), Georgia, serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-negative: var(--negative);
+  --color-negative-subtle: var(--negative-subtle);
+  --color-negative-muted: var(--negative-muted);
+  --color-positive: var(--positive);
+  --color-positive-bold: var(--positive-bold);
+  --color-positive-muted: var(--positive-muted);
+  --color-prism-border: var(--border-hairline);
+  --color-prism-border-soft: var(--border-soft);
+  --color-prism-link: var(--link);
+  --color-prism-rose-ink: var(--rose-ink);
+  --color-prism-accent: var(--button-accent);
+}
+
 :root {
   color-scheme: light dark;
+
+  /* PrismML Exact Light Palette */
+  --negative: #e8e4df;
+  --negative-subtle: #dfd9d2;
+  --negative-muted: #cebebe;
+  --positive: #262c35;
+  --positive-bold: #12151a;
+  --positive-muted: #4c5159;
+  --border-hairline: #262c35;
+  --border-soft: rgba(38, 44, 53, 0.28);
+  --link: #204680;
+  --rose-ink: #262c35;
+  --purple-accent: #814bd1;
+  --blurple-accent: #4631e2;
+  --button-accent: #5b5bff;
 
   &:has(> head > meta[name="color-scheme"][content="dark"]) {
     color-scheme: dark;
@@ -13,10 +46,24 @@
   }
 }
 
+.dark {
+  /* Inverted PrismML Architectural Slate Palette */
+  --negative: #14181f;
+  --negative-subtle: #1c212b;
+  --negative-muted: #3c3135;
+  --positive: #e8e4df;
+  --positive-bold: #f7f4f0;
+  --positive-muted: #b0aba4;
+  --border-hairline: #58606e;
+  --border-soft: rgba(232, 228, 223, 0.2);
+  --link: #8ab9e2;
+  --rose-ink: #e8e4df;
+}
+
 @keyframes fade-up {
   from {
     opacity: 0;
-    translate: 0 14px;
+    translate: 0 12px;
   }
   to {
     opacity: 1;
@@ -24,44 +71,200 @@
   }
 }
 
-@keyframes float-slow {
-  0%, 100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 0 -6px;
-  }
-}
-
 @layer base {
   html {
     scroll-behavior: smooth;
-    accent-color: #059669;
+    accent-color: var(--positive);
+    background-color: var(--negative);
+    color: var(--positive);
   }
 
-  p, h1, h2, h3, h4, li {
+  body {
+    font-family: var(--font-timeless-sans), system-ui, sans-serif;
+    font-variation-settings: "STYL" 20;
+    font-feature-settings: "calt";
+    font-size-adjust: from-font;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-timeless-sans), system-ui, sans-serif;
+    font-variation-settings: "STYL" 0;
+    font-feature-settings: "calt";
+    text-wrap: balance;
+  }
+
+  p, li {
     text-wrap: pretty;
   }
 
-  :where(a:any-link, button):focus-visible {
-    outline: 2px solid #059669;
-    outline-offset: 3px;
+  :where(a:any-link, button, summary, input):focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
   }
+}
 
-  .dark :where(a:any-link, button):focus-visible {
-    outline-color: #34d399;
+.font-timeless-serif {
+  font-family: var(--font-timeless-serif), Georgia, serif;
+  font-variation-settings: "STYL" 0;
+  font-feature-settings: "calt", "liga";
+}
+
+.font-timeless-text {
+  font-family: var(--font-timeless-serif), Georgia, serif;
+  font-variation-settings: "STYL" 100;
+  font-feature-settings: "calt", "liga";
+}
+
+/* PrismML Signature Chamfered Bevel Buttons */
+.prism-btn,
+.prism-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  font-family: var(--font-dm-mono), ui-monospace, monospace;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  padding: 0.875rem 1.5rem;
+  border: 1px solid var(--border-hairline);
+  border-top-left-radius: 15px 24px;
+  border-bottom-right-radius: 15px 24px;
+  border-top-right-radius: 0;
+  border-bottom-left-radius: 0;
+  corner-shape: bevel;
+  transition:
+    border-radius 0.2s ease,
+    clip-path 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    letter-spacing 0.2s ease;
+}
+
+.prism-btn {
+  background-color: var(--positive);
+  color: var(--negative);
+}
+
+.prism-btn-outline {
+  background-color: transparent;
+  color: var(--positive);
+}
+
+.prism-btn:hover,
+.prism-btn-outline:hover {
+  border-top-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-top-right-radius: 15px 24px;
+  border-bottom-left-radius: 15px 24px;
+  letter-spacing: -0.025em;
+}
+
+.prism-btn-outline:hover {
+  background-color: var(--negative-muted);
+  color: var(--rose-ink);
+}
+
+@supports not (corner-shape: bevel) {
+  .prism-btn {
+    border-radius: 0;
+    clip-path: polygon(
+      12px 0,
+      100% 0,
+      100% calc(100% - 12px),
+      calc(100% - 12px) 100%,
+      0 100%,
+      0 12px
+    );
+  }
+  .prism-btn:hover {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 12px) 0,
+      100% 12px,
+      100% 100%,
+      12px 100%,
+      0 calc(100% - 12px)
+    );
+  }
+  .prism-btn-outline {
+    border-radius: 0;
+  }
+}
+
+/* PrismML Small Chamfered Badge / Control (5px 8px) */
+.prism-bevel-sm {
+  border-top-left-radius: 5px 8px;
+  border-bottom-right-radius: 5px 8px;
+  border-top-right-radius: 0;
+  border-bottom-left-radius: 0;
+  corner-shape: bevel;
+  transition:
+    border-radius 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.prism-bevel-sm:hover {
+  border-top-left-radius: 0;
+  border-bottom-right-radius: 0;
+  border-top-right-radius: 5px 8px;
+  border-bottom-left-radius: 5px 8px;
+}
+
+/* PrismML Input Bevel */
+.prism-input {
+  border: 1px solid var(--border-hairline);
+  border-top-left-radius: 12px 18px;
+  border-bottom-right-radius: 12px 18px;
+  corner-shape: bevel;
+  background-color: transparent;
+  color: var(--positive);
+  font-family: var(--font-dm-mono), ui-monospace, monospace;
+}
+
+/* PrismML 45deg Diagonal Hatched Divider */
+.prism-striped-spacer {
+  height: 36px;
+  background-image: repeating-linear-gradient(
+    45deg,
+    var(--negative-muted) 0 1px,
+    transparent 1px 14px
+  );
+}
+
+/* PrismML Active Nav Bottom-Pointing Triangle */
+.prism-nav-triangle {
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid var(--positive);
+}
+
+/* PrismML Slanted Rose Accent Ribbon */
+.prism-rose-slanted {
+  background-color: var(--negative-muted);
+  color: var(--rose-ink);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 28px) 100%, 0 100%);
+}
+
+@media (forced-colors: active) {
+  .prism-btn,
+  .prism-btn-outline,
+  .prism-input,
+  .prism-bevel-sm {
+    border: 1px solid CanvasText;
+  }
+  .prism-striped-spacer {
+    border-top: 1px solid CanvasText;
   }
 }
 
 .animate-fade-up {
   @media (prefers-reduced-motion: no-preference) {
-    animation: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-}
-
-.animate-float {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: float-slow 5s ease-in-out infinite;
+    animation: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
 

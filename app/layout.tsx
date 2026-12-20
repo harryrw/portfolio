@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Analytics } from '@vercel/analytics/react';
 import './globals.css';
+import { dmMono, timelessSans, timelessSerif } from '@/app/fonts';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { siteConfig } from '@/data/site';
@@ -55,7 +56,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${timelessSans.variable} ${timelessSerif.variable} ${dmMono.variable}`}
+    >
       <head>
         <meta name="color-scheme" content="light dark" />
         <script
@@ -64,10 +69,10 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="flex min-h-screen flex-col bg-zinc-50 text-zinc-900 antialiased selection:bg-emerald-100 selection:text-emerald-900 transition-colors dark:bg-zinc-950 dark:text-zinc-100 dark:selection:bg-emerald-900/60 dark:selection:text-emerald-200">
+      <body className="flex min-h-screen flex-col bg-negative text-positive antialiased selection:bg-positive selection:text-negative transition-colors">
         <a
           href="#content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-emerald-600 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:shadow-md"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-positive focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-negative"
         >
           {siteConfig.skipLinkLabel}
         </a>
@@ -75,7 +80,7 @@ export default function RootLayout({
         <main
           id="content"
           tabIndex={-1}
-          className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 lg:px-8 focus:outline-none"
+          className="mx-auto w-full max-w-7xl flex-1 border-x border-prism-border focus:outline-none"
         >
           {children}
         </main>

@@ -64,11 +64,11 @@ export function LogsClient({ initialEntries }: { initialEntries: MediaEntry[] })
   }, [initialEntries, searchQuery, activeFilter]);
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-col gap-4 rounded-xl border border-zinc-200 bg-white p-4 shadow-xs dark:border-zinc-800 dark:bg-zinc-900 md:flex-row md:items-center md:justify-between">
-        <search className="relative flex-1">
+    <div>
+      <div className="flex flex-col gap-4 border-b border-prism-border bg-negative-subtle/40 p-6 sm:px-10 lg:flex-row lg:items-center lg:justify-between lg:px-12">
+        <search className="relative flex-1 lg:max-w-lg">
           <label htmlFor="log-search-input" className="sr-only">{siteConfig.pages.logs.searchPlaceholder}</label>
-          <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-zinc-400">
+          <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-positive-muted">
             <Search className="h-4 w-4" aria-hidden="true" />
           </div>
           <input
@@ -80,21 +80,21 @@ export function LogsClient({ initialEntries }: { initialEntries: MediaEntry[] })
               updateUrl(activeFilter, e.target.value);
             }}
             placeholder={siteConfig.pages.logs.searchPlaceholder}
-            className="w-full rounded-lg border border-zinc-200 bg-zinc-50 py-2 pr-9 pl-9 text-sm text-zinc-900 transition-colors placeholder:text-zinc-500 focus:border-emerald-500 focus:bg-white focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-emerald-500 dark:focus:bg-zinc-900"
+            className="prism-input w-full py-2.5 pr-9 pl-10 text-xs placeholder:text-positive-muted focus:bg-negative"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => { setSearchQuery(''); updateUrl(activeFilter, ''); }}
               aria-label="Clear search query"
-              className="absolute inset-y-0 right-0 flex items-center pr-3 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200"
+              className="absolute inset-y-0 right-0 flex cursor-pointer items-center pr-3 text-positive-muted hover:text-positive-bold"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
           )}
         </search>
 
-        <div role="radiogroup" aria-label="Filter consumptions by media type" className="flex flex-wrap items-center gap-1.5">
+        <div role="radiogroup" aria-label="Filter consumptions by media type" className="flex flex-wrap items-center gap-2">
           {FILTER_TABS.map((tab) => {
             const Icon = tab.icon;
             const isSelected = activeFilter === tab.id;
@@ -108,10 +108,10 @@ export function LogsClient({ initialEntries }: { initialEntries: MediaEntry[] })
                   setActiveFilter(tab.id);
                   updateUrl(tab.id, searchQuery);
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`prism-bevel-sm inline-flex cursor-pointer items-center gap-1.5 border px-3 py-2 font-mono text-xs transition-colors ${
                   isSelected
-                    ? 'bg-emerald-600 text-white shadow-xs dark:bg-emerald-500 dark:text-zinc-950'
-                    : 'border border-zinc-200 bg-zinc-50 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-700 dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-zinc-700'
+                    ? 'border-prism-border bg-positive text-negative'
+                    : 'border-prism-border-soft bg-transparent text-positive-muted hover:border-prism-border hover:bg-negative-muted hover:text-prism-rose-ink'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -123,16 +123,19 @@ export function LogsClient({ initialEntries }: { initialEntries: MediaEntry[] })
       </div>
 
       {filteredEntries.length > 0 ? (
-        <ul role="list" className="grid gap-6 sm:grid-cols-2">
+        <ul
+          role="list"
+          className="grid sm:grid-cols-2 [&>li]:border-b [&>li]:border-prism-border sm:[&>li:nth-child(odd)]:border-r [&>li:last-child]:border-b-0"
+        >
           {filteredEntries.map((entry) => <MediaCard key={entry.id} entry={entry} />)}
         </ul>
       ) : (
-        <div className="rounded-xl border border-dashed border-zinc-300 p-12 text-center dark:border-zinc-700">
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">{siteConfig.pages.logs.noResultsMessage}</p>
+        <div className="p-16 text-center">
+          <p className="font-mono text-sm text-positive-muted">{siteConfig.pages.logs.noResultsMessage}</p>
           <button
             type="button"
             onClick={() => { setSearchQuery(''); setActiveFilter('all'); updateUrl('all', ''); }}
-            className="mt-3 text-xs font-medium text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300"
+            className="prism-btn-outline mt-5 !py-2 !text-xs"
           >
             Reset search and filters
           </button>
