@@ -5,8 +5,10 @@ export interface NavItem {
 
 export interface SiteConfig {
   name: string;
+  fullName: string;
   role: string;
   title: string;
+  seoTitle: string;
   description: string;
   siteUrl: string;
   twitterHandle: string;
@@ -78,10 +80,12 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   name: 'Harry',
-  role: 'Software Engineer',
+  fullName: 'Harry Rogers Woollett',
+  role: 'Systems Developer',
   title: "Harry's MySpace",
+  seoTitle: 'Harry Rogers Woollett — Systems & Full-Stack Developer',
   description:
-    'Personal engineering portfolio, architectural case studies, and curated consumptions across film, games, and music.',
+    'Systems Developer building public-sector financial reporting web systems, full-stack web apps, and test automation—plus curated film, game, book, and music logs.',
   siteUrl: 'https://portfoliohrw-xi.vercel.app',
   twitterHandle: '@harryrw',
   skipLinkLabel: 'Skip to main content',
@@ -97,7 +101,7 @@ export const siteConfig: SiteConfig = {
     { label: 'About', href: '/about' },
   ],
   hero: {
-    eyebrow: 'Portfolio & Cultural Index',
+    eyebrow: 'Systems Developer · Portfolio & Cultural Index',
     heading: "I'm here to chew gum and push directly to main, and I'm all out of gum.",
     primaryCta: {
       label: 'Explore Productions',
@@ -110,7 +114,7 @@ export const siteConfig: SiteConfig = {
   },
   sections: {
     projectsHeading: 'Featured Productions',
-    projectsSubheading: 'The latest and greatest.',
+    projectsSubheading: 'Enterprise financial systems and upcoming personal builds.',
     viewAllProjectsLabel: 'All productions',
     logsHeading: 'Recent Consumptions',
     logsSubheading: 'What I put into my eyes and ears.',
@@ -122,17 +126,17 @@ export const siteConfig: SiteConfig = {
     projects: {
       title: 'Productions',
       eyebrow: 'Engineering Portfolio',
-      heading: 'Systems & Architectural Productions',
+      heading: 'Production Systems & Concepts',
       description:
-        'A collection of production and exploratory systems focusing on high-throughput distributed event streaming, real-time edge telemetry, and enterprise developer platforms.',
+        'Public-sector financial and reporting web systems built for 1,500+ Victorian schools, alongside full-stack web app concepts and test automation work.',
     },
     logs: {
       title: 'Consumptions',
       eyebrow: 'Cultural Archive',
-      heading: 'Watching, Playing & Listening',
+      heading: 'Watching, Playing, Reading & Listening',
       description:
-        'Personal catalog of films, games, and music consumptions, featuring ratings, analytical impressions, and creative takeaways.',
-      searchPlaceholder: 'Search consumptions by title, creator, artist, or tags...',
+        'Personal catalog of films, games, books, and music consumptions, featuring ratings, analytical impressions, and creative takeaways.',
+      searchPlaceholder: 'Search title, creator, or tag...',
       allTab: 'All Media',
       filmsTab: 'Films & Series',
       gamesTab: 'Games',
@@ -145,7 +149,7 @@ export const siteConfig: SiteConfig = {
       eyebrow: 'Background & Profile',
       heading: 'Harry Rogers Woollett',
       description:
-        'Systems developer at the Department of Education (Financial Services Division) based in Melbourne, Australia. Specializing in financial web reporting systems, enterprise databases, and automation frameworks.',
+        'Systems Developer at the Department of Education (Financial Services Division) based in Melbourne, Australia. Building public-sector financial reporting web systems, full-stack web apps, and automated testing suites.',
       downloadResumeLabel: 'Download Resume (PDF)',
       experienceTitle: 'Professional Experience',
       educationTitle: 'Education',

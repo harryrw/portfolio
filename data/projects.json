@@ -1,15 +1,50 @@
 [
   {
+    "slug": "statewide-school-finance-reporting",
+    "title": "Statewide School Budgeting & Reporting Platform",
+    "tagline": "Enterprise financial budgeting and reporting web systems supporting 1,500+ Victorian government schools.",
+    "status": "Production",
+    "statusNote": "Internal public-sector system · anonymized enterprise case study",
+    "featured": true,
+    "publishedAt": "2023 — Present",
+    "previewImage": "/images/projects/school-finance-reporting.svg",
+    "links": {},
+    "techStack": [
+      { "name": "T-SQL", "category": "Database" },
+      { "name": "VB.NET", "category": "Backend" },
+      { "name": "SQL Server", "category": "Database" },
+      { "name": "Visual Studio", "category": "DevOps" },
+      { "name": "Agile", "category": "Architecture" },
+      { "name": "ServiceNow", "category": "DevOps" },
+      { "name": "TFS", "category": "DevOps" }
+    ],
+    "overview": "Over 3+ years as a Systems Developer in the Department of Education (Financial Services Division), I have developed and maintained budgeting and financial reporting websites used by school finance teams to manage multi-billion-dollar state allocations across 1,500+ Victorian schools. Beyond feature development, I completed a higher-duties secondment coordinating major patch releases and development sprints, and served as Planning & Risk Coordinator maintaining the division's risk register.",
+    "architectureOverview": "Built on an enterprise SQL Server and Visual Studio stack combining T-SQL data processing and reporting procedures with VB.NET web application layers. Delivery follows Agile sprint cycles governed through ServiceNow change workflows and Team Foundation Server (TFS) for source control, work-item tracking, and controlled release promotion. All proprietary application names and internal schemas are omitted for confidentiality.",
+    "takeaways": [
+      {
+        "challenge": "Maintaining calculation accuracy and reporting reliability across budgeting cycles serving 1,500+ diverse school financial teams.",
+        "solution": "Authored and tuned T-SQL reporting queries and VB.NET business validation layers to enforce deterministic financial rules before state budget milestones."
+      },
+      {
+        "challenge": "Coordinating major patch releases and sprint delivery across multiple concurrent workstreams during a higher-duties secondment.",
+        "solution": "Structured sprint planning, ServiceNow change approvals, and TFS release verification so patches shipped predictably without disrupting school reporting windows."
+      },
+      {
+        "challenge": "Keeping operational, compliance, and delivery risks visible across an enterprise financial division.",
+        "solution": "Acted as Planning & Risk Coordinator to establish, review, and continuously maintain the division's risk register alongside leadership and delivery teams."
+      }
+    ]
+  },
+  {
     "slug": "gaminglandr-leaks-radar",
     "title": "GamingLANDR.com",
-    "tagline": "Cosmonaut-themed intelligence hub searching and organizing the latest gaming leaks and rumors from across the world wide web.",
+    "tagline": "Cosmonaut-themed intelligence hub searching and organizing the latest gaming leaks and rumors from across the web.",
+    "status": "In Progress",
+    "statusNote": "In development · repository & live demo coming soon",
     "featured": true,
-    "publishedAt": "2026-11-01",
-    "previewImage": "/images/projects/gaminglandr.svg",
-    "links": {
-      "github": "https://github.com/harryrw/gaminglandr",
-      "liveDemo": "https://gaminglandr.com"
-    },
+    "publishedAt": "2026 — Planned",
+    "previewImage": "/images/projects/gaminglandr.jpg",
+    "links": {},
     "techStack": [
       { "name": "Next.js", "category": "Frontend" },
       { "name": "TypeScript", "category": "Frontend" },
@@ -17,30 +52,29 @@
       { "name": "Tailwind CSS", "category": "Frontend" },
       { "name": "Search Architecture", "category": "Architecture" }
     ],
-    "overview": "GamingLANDR.com is an upcoming space/cosmonaut-themed intelligence hub that pulls the latest leaks and rumors by searching discussions, datamines, and breaking reports from across the world wide web. It organizes scattered community chatter, forums, and developer leaks into clean game-by-game dossiers featuring game art and direct source attribution.",
-    "architectureOverview": "A distributed crawler and web search aggregation pipeline scans trusted gaming communities, datamining depots, and web sources by game title, extracting and normalizing rumor reports into structured topic cards with chronological caching.",
+    "overview": "GamingLANDR.com is an in-progress personal web app concept for aggregating gaming leaks, datamines, and breaking reports into clean game-by-game dossiers with direct source attribution. Currently in active planning and prototyping.",
+    "architectureOverview": "Planned around an automated search and aggregation pipeline that normalizes community reports and datamining posts into structured topic cards with scheduled caching.",
     "takeaways": [
       {
-        "challenge": "Filtering relevant rumor reports and separating genuine datamines from noise across the web.",
-        "solution": "Engineered automated keyword clustering and semantic verification that groups duplicate submissions into single unified game topics."
+        "challenge": "Separating credible datamines and verified reports from duplicate rumor chatter across forums.",
+        "solution": "Planned keyword clustering and source-weighted ranking to group overlapping reports into a single canonical game topic."
       },
       {
-        "challenge": "Preserving fast search response times across large archives of web submissions.",
-        "solution": "Designed edge caching on top of web search endpoints with intelligent invalidation on breaking news spikes."
+        "challenge": "Keeping search responsive as archived reports grow over time.",
+        "solution": "Planned cached search endpoints with targeted invalidation during major game announcements and leak spikes."
       }
     ]
   },
   {
     "slug": "the-key-basketball",
     "title": "The Key",
-    "tagline": "Interactive court locator and real-time pickup matchmaking platform for streetballers.",
+    "tagline": "Interactive court locator and real-time pickup matchmaking concept for streetballers.",
+    "status": "Concept",
+    "statusNote": "Concept & architecture blueprint · upcoming build",
     "featured": true,
-    "publishedAt": "2026-11-15",
-    "previewImage": "/images/projects/the-key.svg",
-    "links": {
-      "github": "https://github.com/harryrw/the-key",
-      "liveDemo": "https://thekey-basketball.vercel.app"
-    },
+    "publishedAt": "2026 — Concept",
+    "previewImage": "/images/projects/the-key.jpg",
+    "links": {},
     "techStack": [
       { "name": "Next.js 15", "category": "Frontend" },
       { "name": "MapLibre GL", "category": "Frontend" },
@@ -49,16 +83,16 @@
       { "name": "Tailwind CSS", "category": "Frontend" },
       { "name": "Geolocation API", "category": "Frontend" }
     ],
-    "overview": "The Key is a basketball court discovery and pickup matchmaking platform designed for streetballers. Named after the painted area under the basket where games are won and lost, the platform maps nearby outdoor and indoor courts with crowd-verified conditions (rim height, surface grip, net quality, night lighting) and lets players organize quick 3v3 and 5v5 pickup runs with live headcount tracking.",
-    "architectureOverview": "Geospatial radius queries and bounding-box indexing are powered by PostgreSQL with PostGIS. Real-time court presence and pickup queue state are managed via WebSockets with Redis pub/sub backplanes, ensuring instantaneous updates when players RSVP or check into a court.",
+    "overview": "The Key is a personal product concept for a basketball court discovery and pickup matchmaking platform. Named after the painted area under the basket, it aims to map outdoor and indoor courts with crowd-verified conditions (rim height, surface grip, lighting) and organize 3v3 or 5v5 runs.",
+    "architectureOverview": "Designed as an upcoming full-stack exploration using PostgreSQL with PostGIS for geospatial radius queries, MapLibre GL for interactive mapping, and WebSockets for live court check-in status.",
     "takeaways": [
       {
-        "challenge": "Preventing ghost check-ins and keeping live court occupancy counts accurate.",
-        "solution": "Engineered automated geofencing with time-decayed presence heartbeats so player statuses clear automatically when leaving the court perimeter."
+        "challenge": "Preventing stale or ghost check-ins from skewing live court headcounts.",
+        "solution": "Planned geofenced presence checks with time-decayed heartbeats so inactive statuses clear automatically."
       },
       {
-        "challenge": "Coordinating spontaneous pickup games across fragmented group chats.",
-        "solution": "Designed dynamic court lobbies with RSVP thresholds that send push notifications once a court reaches the required quorum (e.g. 6 players for 3v3)."
+        "challenge": "Coordinating spontaneous pickup runs without fragmented group chats.",
+        "solution": "Planned lightweight court lobbies with quorum alerts once enough players RSVP for a 3v3 or 5v5 game."
       }
     ]
   }

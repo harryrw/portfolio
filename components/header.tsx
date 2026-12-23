@@ -31,7 +31,7 @@ export function Header() {
                   <Link
                     href={item.href}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`inline-flex min-h-9 items-center font-mono text-[13px] tracking-tight transition-colors ${
+                    className={`inline-flex min-h-9 items-center whitespace-nowrap font-mono text-[13px] tracking-tight transition-colors ${
                       isActive
                         ? 'font-medium text-positive-bold'
                         : 'text-positive-muted hover:text-positive-bold'

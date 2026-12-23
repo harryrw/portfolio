@@ -124,10 +124,11 @@
   align-items: center;
   justify-content: center;
   gap: 0.625rem;
+  max-width: 100%;
   font-family: var(--font-dm-mono), ui-monospace, monospace;
   font-size: 0.875rem;
   line-height: 1.25;
-  padding: 0.875rem 1.5rem;
+  padding: 0.75rem 1.25rem;
   border: 1px solid var(--border-hairline);
   border-top-left-radius: 15px 24px;
   border-bottom-right-radius: 15px 24px;
@@ -140,6 +141,13 @@
     background-color 0.2s ease,
     color 0.2s ease,
     letter-spacing 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .prism-btn,
+  .prism-btn-outline {
+    padding: 0.875rem 1.5rem;
+  }
 }
 
 .prism-btn {

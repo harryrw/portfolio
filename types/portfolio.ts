@@ -1,11 +1,13 @@
 // --- 1. Portfolio & Case Studies ---
 
-export type TechCategory = 
-  | 'Frontend' 
-  | 'Backend' 
-  | 'Database' 
-  | 'DevOps' 
+export type TechCategory =
+  | 'Frontend'
+  | 'Backend'
+  | 'Database'
+  | 'DevOps'
   | 'Architecture';
+
+export type ProjectStatus = 'Production' | 'In Progress' | 'Concept';
 
 export interface TechTag {
   name: string;
@@ -21,6 +23,8 @@ export interface Project {
   slug: string;
   title: string;
   tagline: string;
+  status: ProjectStatus;
+  statusNote?: string;
   featured: boolean;
   publishedAt: string;
   previewImage?: string;

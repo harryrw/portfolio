@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { siteConfig } from '@/data/site';
 
-export const alt = `${siteConfig.name} - ${siteConfig.role} Portfolio`;
+export const alt = siteConfig.seoTitle;
 export const size = {
   width: 1200,
   height: 630,
@@ -72,7 +72,7 @@ export default async function Image() {
                   fontFamily: 'monospace',
                 }}
               >
-                {siteConfig.name} · {siteConfig.role}
+                {siteConfig.fullName} · {siteConfig.role}
               </span>
             </div>
             <span
@@ -112,8 +112,8 @@ export default async function Image() {
                 lineHeight: 1.45,
               }}
             >
-              Systems developer specializing in high-reliability financial web reporting,
-              database architecture, and automation pipelines.
+              Systems &amp; Full-Stack Developer building public-sector financial reporting
+              web systems, full-stack web apps, and test automation.
             </div>
           </div>
 

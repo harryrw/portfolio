@@ -93,11 +93,15 @@ export const resumeData: ResumeData = {
     },
     {
       title: 'Frameworks & Libraries',
-      skills: ['React', 'Next.js', 'Node.js', 'Tailwind CSS', 'SSMS'],
+      skills: ['React', 'Next.js', 'Node.js', 'Tailwind CSS'],
     },
     {
-      title: 'Testing & Infrastructure',
-      skills: ['Cypress', 'Jest', 'Mocha', 'Git', 'ServiceNow', 'TFS', 'CI/CD'],
+      title: 'Databases & Tools',
+      skills: ['SQL Server', 'SSMS', 'Visual Studio', 'Git', 'TFS', 'ServiceNow'],
+    },
+    {
+      title: 'Testing & Delivery',
+      skills: ['Cypress', 'Jest', 'Mocha', 'Agile', 'CI/CD'],
     },
   ],
 };

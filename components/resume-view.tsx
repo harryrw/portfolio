@@ -16,7 +16,7 @@ export function ResumeView() {
         </div>
 
         <div className="grid lg:grid-cols-12">
-          <div className="space-y-4 p-6 sm:p-10 lg:col-span-8 lg:px-12">
+          <div className="min-w-0 space-y-4 p-6 sm:p-10 lg:col-span-8 lg:px-12">
             <h1 className="text-3xl font-semibold tracking-[-0.035em] text-positive-bold sm:text-5xl">
               {resumeData.fullName}
             </h1>
@@ -29,7 +29,7 @@ export function ResumeView() {
             </p>
           </div>
 
-          <div className="flex flex-col justify-center gap-3 border-t border-prism-border bg-negative-subtle/40 p-6 sm:p-10 lg:col-span-4 lg:border-t-0 lg:border-l">
+          <div className="flex min-w-0 flex-col justify-center gap-3 border-t border-prism-border bg-negative-subtle/40 p-6 sm:p-10 lg:col-span-4 lg:border-t-0 lg:border-l">
             <a
               href={resumeData.contact.pdfDownloadUrl}
               download="Harry_Rogers_Woollett_Resume.pdf"
@@ -124,7 +124,7 @@ export function ResumeView() {
             {siteConfig.pages.about.skillsTitle}
           </h2>
         </div>
-        <div className="grid divide-y divide-prism-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 [&>div]:border-b [&>div]:border-prism-border sm:[&>div:nth-child(odd)]:border-r lg:[&>div:not(:last-child)]:border-r lg:[&>div]:border-b-0 sm:[&>div:nth-last-child(-n+2)]:border-b-0 [&>div:last-child]:border-b-0">
           {resumeData.skills.map((category) => (
             <div key={category.title} className="p-6 sm:p-8">
               <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-positive-bold">

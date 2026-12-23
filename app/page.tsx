@@ -8,6 +8,8 @@ import { DynamicAvatar } from '@/components/dynamic-avatar';
 
 export default function HomePage() {
   const projects = getFeaturedProjects();
+  const productionProjects = projects.filter((p) => p.status === 'Production');
+  const upcomingProjects = projects.filter((p) => p.status !== 'Production');
   const allMedia = getMediaEntries();
 
   const latestWatch = allMedia.find((m) => m.category === 'watching');
@@ -28,11 +30,11 @@ export default function HomePage() {
     <div>
       {/* PrismML Signature Rose Eyebrow Strip */}
       <div className="border-b border-prism-border">
-        <div className="prism-rose-slanted inline-flex flex-wrap items-center gap-3 px-4 py-3.5 pr-12 sm:px-8 sm:pr-16 lg:px-12">
+        <div className="prism-rose-slanted inline-flex max-w-full flex-wrap items-center gap-2.5 px-4 py-3.5 pr-10 sm:gap-3 sm:px-8 sm:pr-16 lg:px-12">
           <span className="rounded-full bg-positive px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-negative">
             Index
           </span>
-          <span className="font-mono text-sm tracking-tight">
+          <span className="font-mono text-xs tracking-tight sm:text-sm">
             {siteConfig.hero.eyebrow}
           </span>
         </div>
@@ -40,12 +42,12 @@ export default function HomePage() {
 
       {/* PrismML 2-Column Architectural Hero Grid */}
       <section className="animate-fade-up grid border-b border-prism-border lg:grid-cols-12">
-        <div className="flex flex-col justify-between lg:col-span-7">
+        <div className="flex min-w-0 flex-col justify-between lg:col-span-7">
           <div className="border-b border-prism-border p-6 sm:p-10 lg:px-12 lg:py-16">
-            <h1 className="text-[clamp(2rem,1.25rem+3vw,3.5rem)] font-semibold leading-[1.03] tracking-[-0.045em] text-positive-bold">
+            <h1 className="text-[clamp(1.85rem,1.25rem+2.8vw,3.5rem)] font-semibold leading-[1.03] tracking-[-0.045em] text-positive-bold">
               {siteConfig.hero.heading}
             </h1>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
               <Link href={siteConfig.hero.primaryCta.href} className="prism-btn">
                 <span>{siteConfig.hero.primaryCta.label}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -76,7 +78,7 @@ export default function HomePage() {
 
         <div className="flex flex-col items-center justify-center gap-5 border-t border-prism-border bg-negative-subtle/40 p-8 sm:p-12 lg:col-span-5 lg:border-t-0 lg:border-l">
           <DynamicAvatar />
-          <p className="font-mono text-xs text-positive-muted">
+          <p className="text-center font-mono text-xs text-positive-muted">
             Click portrait to cycle solar landscape
           </p>
         </div>
@@ -104,11 +106,21 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <ul role="list" className="grid divide-y divide-prism-border md:grid-cols-2 md:divide-x md:divide-y-0">
-          {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-        </ul>
+        {productionProjects.length > 0 && (
+          <ul role="list" className="divide-y divide-prism-border border-b border-prism-border">
+            {productionProjects.map((project) => (
+              <ProjectCard key={project.slug} project={project} wide />
+            ))}
+          </ul>
+        )}
+
+        {upcomingProjects.length > 0 && (
+          <ul role="list" className="grid divide-y divide-prism-border md:grid-cols-2 md:divide-x md:divide-y-0">
+            {upcomingProjects.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
+            ))}
+          </ul>
+        )}
       </section>
 
       <div className="prism-striped-spacer border-b border-prism-border" aria-hidden="true" />

@@ -3,9 +3,10 @@ import mediaData from '@/data/media.json';
 import type {
   MediaCategory,
   MediaEntry,
-  Project,
-  TechCategory,
   PlayEntry,
+  Project,
+  ProjectStatus,
+  TechCategory,
 } from '@/types/portfolio';
 
 const VALID_TECH_CATEGORIES: Set<TechCategory> = new Set([
@@ -14,6 +15,12 @@ const VALID_TECH_CATEGORIES: Set<TechCategory> = new Set([
   'Database',
   'DevOps',
   'Architecture',
+]);
+
+const VALID_PROJECT_STATUSES: Set<ProjectStatus> = new Set([
+  'Production',
+  'In Progress',
+  'Concept',
 ]);
 
 const VALID_MEDIA_CATEGORIES: Set<MediaCategory> = new Set([
@@ -41,6 +48,8 @@ function validateProject(item: unknown): Project {
     typeof p.slug !== 'string' ||
     typeof p.title !== 'string' ||
     typeof p.tagline !== 'string' ||
+    typeof p.status !== 'string' ||
+    !VALID_PROJECT_STATUSES.has(p.status as ProjectStatus) ||
     typeof p.featured !== 'boolean' ||
     typeof p.publishedAt !== 'string' ||
     typeof p.overview !== 'string' ||

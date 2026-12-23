@@ -80,7 +80,7 @@ export function LogsClient({ initialEntries }: { initialEntries: MediaEntry[] })
               updateUrl(activeFilter, e.target.value);
             }}
             placeholder={siteConfig.pages.logs.searchPlaceholder}
-            className="prism-input w-full py-2.5 pr-9 pl-10 text-xs placeholder:text-positive-muted focus:bg-negative"
+            className="prism-input w-full py-2.5 pr-11 pl-10 text-xs placeholder:text-positive-muted focus:bg-negative"
           />
           {searchQuery && (
             <button
